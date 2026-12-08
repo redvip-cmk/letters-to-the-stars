@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letters to the Stars</title>
+<meta name="description" content="Write a wish. Two friends kneeling by a small fire on a hill kindle it, and it rises to become a star.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✦</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Homemade+Apple&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=6">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="fx" aria-label="Night sky over a hill. Each bright star holds a wish."></canvas>
+
+<header id="title">
+  <h1>Letters to the Stars</h1>
+  <p>write something you never said · let the sky keep it</p>
+</header>
+
+<div id="hint">click a bright star to read its wish</div>
+
+<nav id="bar">
+  <button id="btnWrite" class="primary">✒ Write a letter</button>
+  <button id="btnConst" title="Draw lines between your stars">Constellations</button>
+  <button id="btnSound">Sound: off</button>
+  <button id="btnMore" aria-haspopup="true" aria-label="More">⋯</button>
+  <div id="menu" hidden>
+    <p id="mode"></p>
+    <button id="btnAurora">Call the aurora</button>
+    <button id="btnShower">Call a meteor shower</button>
+    <button id="btnExport">Save my wishes (.json)</button>
+    <button id="btnImport">Open saved wishes</button>
+    <button id="btnClear">Let all my wishes go</button>
+    <button id="btnAbout">About</button>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+  </div>
+</nav>
+
+<div id="writer" class="modal" hidden>
+  <form class="paper" id="form" autocomplete="off">
+    <button type="button" class="close" data-close aria-label="Close">×</button>
+    <label class="to">To <input id="fTo" maxlength="40" placeholder="someone, something, or no one"></label>
+    <textarea id="fBody" maxlength="1200" placeholder="Dear…" required></textarea>
+    <div class="row">
+      <label class="from">— <input id="fFrom" maxlength="30" placeholder="your name (optional)"></label>
+      <span id="count">0 / 1200</span>
+    </div>
+    <div class="tints" role="radiogroup" aria-label="Colour"><span>Colour</span></div>
+    <div class="sends">
+      <button class="send" type="submit">Make a wish ✦</button>
+    </div>
+    <p id="privacy" class="note"></p>
+  </form>
+</div>
+
+<div id="reader" class="modal" hidden>
+  <article class="paper read">
+    <button type="button" class="close" data-close aria-label="Close">×</button>
+    <p class="meta" id="rMeta"></p>
+    <h2 id="rTo"></h2>
+    <div id="rBody"></div>
+    <p class="sign" id="rFrom"></p>
+    <div class="row end"><button id="rRelease" class="ghost">Let this star go</button></div>
+  </article>
+</div>
+
+<div id="about" class="modal" hidden>
+  <article class="paper read">
+    <button type="button" class="close" data-close aria-label="Close">×</button>
+    <h2>About</h2>
+    <p>Write a wish. On the hill, two friends kneel over a small fire, cupping the flame in their hands; it flares, they lift the light out of it together, and it rises into the sky to become a star.</p>
+    <p>Every wish keeps shining: it breathes, it glints, and faint threads of light connect it to the wishes nearby.</p>
+    <p>The faint old stars were here before you. The moon shows tonight's real phase. If you wait, you may see a comet, a meteor shower, or the aurora.</p>
+    <p>Fonts: Cormorant Garamond (SIL OFL), Homemade Apple (Apache 2.0) via Google Fonts. The sky is a WebGL shader; every sound is synthesised in your browser.</p>
+    <p class="meta">Letters to the Stars · <span id="ver"></span></p>
+  </article>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script>const V = "v6";</script>
+<script src="js/config.js?v=6"></script>
+<script src="js/store.js?v=6"></script>
+<script src="js/sound.js?v=6"></script>
+<script src="js/sky-gl.js?v=6"></script>
+<script src="js/scene.js?v=6"></script>
+</body>
+</html>
