@@ -74,3 +74,7 @@ textarea::placeholder,input::placeholder{color:#2d205055}
   #toast{white-space:normal;width:90vw;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* v8: handwriting font with Vietnamese support */
+.to input, .from input { font-family: 'Dancing Script', cursive; font-size: 20px; }
+textarea, #rBody      { font-family: 'Dancing Script', cursive; font-size: 23px; line-height: 34px; }
